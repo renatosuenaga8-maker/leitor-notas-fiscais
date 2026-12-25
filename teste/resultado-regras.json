@@ -1,0 +1,392 @@
+{
+  "totalOk": 41,
+  "total": 41,
+  "resultado": [
+    {
+      "arquivo": "01-nfe-papelaria.pdf",
+      "modo": "texto do PDF",
+      "ms": 138,
+      "campos": [
+        {
+          "campo": "tipo",
+          "ok": true,
+          "lido": "NF-e",
+          "esperado": "NF-e"
+        },
+        {
+          "campo": "emissor",
+          "ok": true,
+          "lido": "Papelaria Exemplo Comércio de Materiais Ltda",
+          "esperado": "Papelaria Exemplo Comércio de Materiais Ltda"
+        },
+        {
+          "campo": "cnpjEmissor",
+          "ok": true,
+          "lido": "47.318.265/0001-04",
+          "esperado": "47.318.265/0001-04"
+        },
+        {
+          "campo": "numero",
+          "ok": true,
+          "lido": "18427",
+          "esperado": "18427"
+        },
+        {
+          "campo": "dataEmissao",
+          "ok": true,
+          "lido": "18/12/2026",
+          "esperado": "18/12/2026"
+        },
+        {
+          "campo": "valorTotal",
+          "ok": true,
+          "lido": 733.2,
+          "esperado": "R$ 733,20"
+        },
+        {
+          "campo": "vencimento",
+          "ok": true,
+          "lido": "17/01/2027",
+          "esperado": "17/01/2027"
+        },
+        {
+          "campo": "chaveAcesso",
+          "ok": true,
+          "lido": "3526 1247 3182 6500 0104 5500 1000 0184 2715 2038 1144",
+          "esperado": "35261247318265000104550010000184271520381144"
+        },
+        {
+          "campo": "categoria",
+          "ok": true,
+          "lido": "Material de escritório",
+          "esperado": "Material de escritório"
+        }
+      ],
+      "conferencias": [
+        {
+          "id": "cnpj",
+          "ok": true,
+          "texto": "CNPJ do emissor válido"
+        },
+        {
+          "id": "chave",
+          "ok": true,
+          "texto": "Chave de acesso válida (NF-e, SP)"
+        },
+        {
+          "id": "chave-cnpj",
+          "ok": true,
+          "texto": "CNPJ confere com a chave de acesso"
+        },
+        {
+          "id": "soma",
+          "ok": true,
+          "texto": "Soma dos 5 itens confere com o total"
+        },
+        {
+          "id": "datas",
+          "ok": true,
+          "texto": "Vencimento depois da emissão"
+        }
+      ]
+    },
+    {
+      "arquivo": "02-nfce-restaurante-foto.jpg",
+      "modo": "OCR da imagem",
+      "ms": 2685,
+      "campos": [
+        {
+          "campo": "tipo",
+          "ok": true,
+          "lido": "NFC-e",
+          "esperado": "NFC-e"
+        },
+        {
+          "campo": "emissor",
+          "ok": true,
+          "lido": "Restaurante Sabor de Exemplo Ltda",
+          "esperado": "Restaurante Sabor de Exemplo Ltda"
+        },
+        {
+          "campo": "cnpjEmissor",
+          "ok": true,
+          "lido": "82.047.193/0001-09",
+          "esperado": "82.047.193/0001-09"
+        },
+        {
+          "campo": "numero",
+          "ok": true,
+          "lido": "90412",
+          "esperado": "90412"
+        },
+        {
+          "campo": "dataEmissao",
+          "ok": true,
+          "lido": "21/12/2026",
+          "esperado": "21/12/2026"
+        },
+        {
+          "campo": "valorTotal",
+          "ok": true,
+          "lido": 102.1,
+          "esperado": "R$ 102,10"
+        },
+        {
+          "campo": "chaveAcesso",
+          "ok": true,
+          "lido": "3526 1282 0471 9300 0109 6500 3000 0904 1217 1520 9366",
+          "esperado": "35261282047193000109650030000904121715209366"
+        },
+        {
+          "campo": "categoria",
+          "ok": true,
+          "lido": "Alimentação",
+          "esperado": "Alimentação"
+        }
+      ],
+      "conferencias": [
+        {
+          "id": "cnpj",
+          "ok": true,
+          "texto": "CNPJ do emissor válido"
+        },
+        {
+          "id": "chave",
+          "ok": true,
+          "texto": "Chave de acesso válida (NFC-e, SP)"
+        },
+        {
+          "id": "chave-cnpj",
+          "ok": true,
+          "texto": "CNPJ confere com a chave de acesso"
+        },
+        {
+          "id": "soma",
+          "ok": true,
+          "texto": "Soma dos 4 itens confere com o total"
+        }
+      ]
+    },
+    {
+      "arquivo": "03-boleto-internet.pdf",
+      "modo": "texto do PDF",
+      "ms": 24,
+      "campos": [
+        {
+          "campo": "tipo",
+          "ok": true,
+          "lido": "Boleto",
+          "esperado": "Boleto"
+        },
+        {
+          "campo": "emissor",
+          "ok": true,
+          "lido": "NetModelo Telecom Ltda",
+          "esperado": "NetModelo Telecom Ltda"
+        },
+        {
+          "campo": "cnpjEmissor",
+          "ok": true,
+          "lido": "51.284.730/0001-00",
+          "esperado": "51.284.730/0001-00"
+        },
+        {
+          "campo": "dataEmissao",
+          "ok": true,
+          "lido": "20/12/2026",
+          "esperado": "20/12/2026"
+        },
+        {
+          "campo": "valorTotal",
+          "ok": true,
+          "lido": 129.9,
+          "esperado": "R$ 129,90"
+        },
+        {
+          "campo": "vencimento",
+          "ok": true,
+          "lido": "10/01/2027",
+          "esperado": "10/01/2027"
+        },
+        {
+          "campo": "linhaDigitavel",
+          "ok": true,
+          "lido": "99990.00129 34567.890016 23456.789090 3 16870000012990",
+          "esperado": "99990.00129 34567.890016 23456.789090 3 16870000012990"
+        },
+        {
+          "campo": "categoria",
+          "ok": true,
+          "lido": "Internet e telefonia",
+          "esperado": "Internet e telefonia"
+        }
+      ],
+      "conferencias": [
+        {
+          "id": "cnpj",
+          "ok": true,
+          "texto": "CNPJ do emissor válido"
+        },
+        {
+          "id": "linha",
+          "ok": true,
+          "texto": "Linha digitável válida"
+        },
+        {
+          "id": "linha-valor",
+          "ok": true,
+          "texto": "Valor e vencimento conferem com a linha digitável"
+        },
+        {
+          "id": "datas",
+          "ok": true,
+          "texto": "Vencimento depois da emissão"
+        }
+      ]
+    },
+    {
+      "arquivo": "04-boleto-condominio-foto.jpg",
+      "modo": "OCR da imagem",
+      "ms": 2833,
+      "campos": [
+        {
+          "campo": "tipo",
+          "ok": true,
+          "lido": "Boleto",
+          "esperado": "Boleto"
+        },
+        {
+          "campo": "emissor",
+          "ok": true,
+          "lido": "Condomínio Edifício Exemplo",
+          "esperado": "Condomínio Edifício Exemplo"
+        },
+        {
+          "campo": "cnpjEmissor",
+          "ok": true,
+          "lido": "28.471.906/0001-03",
+          "esperado": "28.471.906/0001-03"
+        },
+        {
+          "campo": "dataEmissao",
+          "ok": true,
+          "lido": "15/12/2026",
+          "esperado": "15/12/2026"
+        },
+        {
+          "campo": "valorTotal",
+          "ok": true,
+          "lido": 850,
+          "esperado": "R$ 850,00"
+        },
+        {
+          "campo": "vencimento",
+          "ok": true,
+          "lido": "05/01/2027",
+          "esperado": "05/01/2027"
+        },
+        {
+          "campo": "linhaDigitavel",
+          "ok": true,
+          "lido": "99990.00129 34560.000092 87654.321014 8 16820000085000",
+          "esperado": "99990.00129 34560.000092 87654.321014 8 16820000085000"
+        },
+        {
+          "campo": "categoria",
+          "ok": true,
+          "lido": "Aluguel e condomínio",
+          "esperado": "Aluguel e condomínio"
+        }
+      ],
+      "conferencias": [
+        {
+          "id": "cnpj",
+          "ok": true,
+          "texto": "CNPJ do emissor válido"
+        },
+        {
+          "id": "linha",
+          "ok": true,
+          "texto": "Linha digitável válida"
+        },
+        {
+          "id": "linha-valor",
+          "ok": true,
+          "texto": "Valor e vencimento conferem com a linha digitável"
+        },
+        {
+          "id": "datas",
+          "ok": true,
+          "texto": "Vencimento depois da emissão"
+        }
+      ]
+    },
+    {
+      "arquivo": "05-nfse-contabilidade-digitalizada.jpg",
+      "modo": "OCR da imagem",
+      "ms": 2714,
+      "campos": [
+        {
+          "campo": "tipo",
+          "ok": true,
+          "lido": "NFS-e",
+          "esperado": "NFS-e"
+        },
+        {
+          "campo": "emissor",
+          "ok": true,
+          "lido": "Contabilidade Modelo Assessoria ME",
+          "esperado": "Contabilidade Modelo Assessoria ME"
+        },
+        {
+          "campo": "cnpjEmissor",
+          "ok": true,
+          "lido": "35.609.872/0001-36",
+          "esperado": "35.609.872/0001-36"
+        },
+        {
+          "campo": "numero",
+          "ok": true,
+          "lido": "2931",
+          "esperado": "2931"
+        },
+        {
+          "campo": "dataEmissao",
+          "ok": true,
+          "lido": "22/12/2026",
+          "esperado": "22/12/2026"
+        },
+        {
+          "campo": "valorTotal",
+          "ok": true,
+          "lido": 600,
+          "esperado": "R$ 600,00"
+        },
+        {
+          "campo": "vencimento",
+          "ok": true,
+          "lido": "05/01/2027",
+          "esperado": "05/01/2027"
+        },
+        {
+          "campo": "categoria",
+          "ok": true,
+          "lido": "Serviços contábeis",
+          "esperado": "Serviços contábeis"
+        }
+      ],
+      "conferencias": [
+        {
+          "id": "cnpj",
+          "ok": true,
+          "texto": "CNPJ do emissor válido"
+        },
+        {
+          "id": "datas",
+          "ok": true,
+          "texto": "Vencimento depois da emissão"
+        }
+      ]
+    }
+  ]
+}

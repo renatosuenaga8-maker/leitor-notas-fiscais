@@ -1,0 +1,71 @@
+{
+  "01-nfe-papelaria.pdf": {
+    "tipo": "NF-e (DANFE)",
+    "emissor": "Papelaria Exemplo Comércio de Materiais Ltda",
+    "cnpj_emissor": "47.318.265/0001-04",
+    "destinatario": "Cliente Demonstração Serviços Ltda",
+    "cnpj_destinatario": "63.920.154/0001-11",
+    "numero": "18427",
+    "serie": "1",
+    "data_emissao": "18/12/2026",
+    "valor_total": "R$ 733,20",
+    "vencimento": "17/01/2027",
+    "chave_acesso": "35261247318265000104550010000184271520381144",
+    "categoria": "Material de escritório",
+    "itens": 5
+  },
+  "02-nfce-restaurante-foto.jpg": {
+    "tipo": "NFC-e (cupom)",
+    "emissor": "Restaurante Sabor de Exemplo Ltda",
+    "cnpj_emissor": "82.047.193/0001-09",
+    "numero": "90412",
+    "serie": "3",
+    "data_emissao": "21/12/2026",
+    "valor_total": "R$ 102,10",
+    "forma_pagamento": "Cartão de crédito",
+    "chave_acesso": "35261282047193000109650030000904121715209366",
+    "categoria": "Alimentação",
+    "itens": 4
+  },
+  "03-boleto-internet.pdf": {
+    "tipo": "Boleto bancário",
+    "emissor": "NetModelo Telecom Ltda",
+    "cnpj_emissor": "51.284.730/0001-00",
+    "pagador": "CLIENTE DEMONSTRAÇÃO SERVIÇOS LTDA",
+    "numero_documento": "2026120577",
+    "data_emissao": "20/12/2026",
+    "vencimento": "10/01/2027",
+    "valor_total": "R$ 129,90",
+    "linha_digitavel": "99990.00129 34567.890016 23456.789090 3 16870000012990",
+    "codigo_barras": "99993168700000129900001234567890012345678909",
+    "banco": "999 (banco fictício)",
+    "categoria": "Internet e telefonia"
+  },
+  "04-boleto-condominio-foto.jpg": {
+    "tipo": "Boleto bancário",
+    "emissor": "Condomínio Edifício Exemplo",
+    "cnpj_emissor": "28.471.906/0001-03",
+    "pagador": "CLIENTE DEMONSTRAÇÃO SERVIÇOS LTDA",
+    "numero_documento": "COND-0126-512",
+    "data_emissao": "15/12/2026",
+    "vencimento": "05/01/2027",
+    "valor_total": "R$ 850,00",
+    "linha_digitavel": "99990.00129 34560.000092 87654.321014 8 16820000085000",
+    "codigo_barras": "99998168200000850000001234560000098765432101",
+    "banco": "999 (banco fictício)",
+    "categoria": "Aluguel e condomínio"
+  },
+  "05-nfse-contabilidade-digitalizada.jpg": {
+    "tipo": "NFS-e",
+    "emissor": "Contabilidade Modelo Assessoria ME",
+    "cnpj_emissor": "35.609.872/0001-36",
+    "tomador": "Cliente Demonstração Serviços Ltda",
+    "cnpj_tomador": "63.920.154/0001-11",
+    "numero": "2931",
+    "data_emissao": "22/12/2026",
+    "valor_total": "R$ 600,00",
+    "iss": "R$ 12,00",
+    "vencimento": "05/01/2027",
+    "categoria": "Serviços contábeis"
+  }
+}

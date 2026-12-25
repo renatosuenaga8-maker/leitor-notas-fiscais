@@ -1,0 +1,19 @@
+{
+  "name": "leitor-notas-fiscais",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Leitor de notas fiscais e boletos: foto ou PDF vira dados conferidos numa tabela e num painel de gastos.",
+  "scripts": {
+    "test": "node teste/avaliar.mjs exemplos node_modules/@tesseract.js-data/por/4.0.0_best_int && SAIDA=resultado-documentos-novos.json node teste/avaliar.mjs teste/documentos-novos node_modules/@tesseract.js-data/por/4.0.0_best_int && node teste/teste-servidor.mjs",
+    "start": "node servidor/servidor.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@tesseract.js-data/por": "1.0.0",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  }
+}

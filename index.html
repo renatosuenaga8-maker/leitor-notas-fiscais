@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leitor de notas fiscais e boletos</title>
+<meta name="claude:search" content="Ferramenta que lê notas fiscais (NF-e, NFC-e, NFS-e) e boletos a partir de foto ou PDF, extrai emissor, CNPJ, valor e vencimento, confere os dígitos verificadores e organiza os gastos numa tabela e num painel. A pessoa arrasta os arquivos ou testa com documentos de exemplo. Visual branco e preto com destaque vermelho, no estilo de um quadro de horários suíço. Também chamado de leitor de boletos, OCR de nota fiscal ou automação de contas a pagar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topo">
+  <div class="faixa">
+    <a class="marca" href="#enviar">Leitor de notas</a>
+    <nav class="abas scroll" aria-label="Seções">
+      <a href="#enviar" data-aba="enviar">Enviar</a>
+      <a href="#revisao" data-aba="revisao">Revisão <span class="cont" id="cont-revisar" hidden></span></a>
+      <a href="#lancamentos" data-aba="lancamentos">Lançamentos</a>
+      <a href="#painel" data-aba="painel">Painel</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ENVIAR -->
+  <section id="v-enviar" class="vista" data-vista="enviar">
+    <div class="enviar">
+      <div class="intro">
+        <h1>Foto ou PDF da nota.<br>Os dados prontos na tabela.</h1>
+        <p>Envie notas fiscais (NF-e, cupom NFC-e, NFS-e) e boletos. O leitor extrai emissor, CNPJ, valor e vencimento, confere os dígitos verificadores e organiza os gastos por categoria.</p>
+        <p class="modo" id="modo-ia"><span class="ponto"></span> <span id="modo-ia-texto">Verificando a leitura com IA…</span></p>
+      </div>
+      <label class="soltar" id="soltar" for="arquivos">
+        <input type="file" id="arquivos" accept="application/pdf,image/jpeg,image/png,image/webp" multiple>
+        <span class="soltar-icone" aria-hidden="true">
+          <svg viewBox="0 0 120 90" width="120" height="90"><rect x="18" y="6" width="60" height="78" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28 24h40M28 34h40M28 44h26M28 66h40" stroke="currentColor" stroke-width="4"/><rect x="58" y="40" width="48" height="44" fill="var(--acento)"/><path d="M82 72V52m-9 9 9-9 9 9" stroke="#fff" stroke-width="5" fill="none"/></svg>
+        </span>
+        <strong>Arraste os arquivos aqui</strong>
+        <span>ou toque para escolher · PDF, JPG, PNG ou WebP · vários de uma vez</span>
+      </label>
+      <div class="acoes-enviar">
+        <button class="botao principal" id="btn-exemplos" type="button">Testar com 5 documentos de exemplo</button>
+        <span class="nota">Os exemplos são fictícios, criados para esta demonstração.</span>
+      </div>
+      <ol class="fila" id="fila" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- REVISÃO -->
+  <section id="v-revisao" class="vista" data-vista="revisao" hidden>
+    <div class="cabeca">
+      <h2 id="rev-titulo">Revisão</h2>
+      <div class="nav-rev">
+        <button class="botao" id="rev-ant" type="button" aria-label="Documento anterior">‹ Anterior</button>
+        <span id="rev-pos" class="nota"></span>
+        <button class="botao" id="rev-prox" type="button" aria-label="Próximo documento">Próximo ›</button>
+      </div>
+    </div>
+    <p class="vazio" id="rev-vazio">Nenhum documento lido ainda. Envie um arquivo ou teste com os exemplos.</p>
+    <div class="revisao" id="rev-corpo" hidden>
+      <figure class="previa"><img id="rev-img" alt="Documento enviado"><figcaption id="rev-arquivo"></figcaption></figure>
+      <form class="campos" id="rev-form" autocomplete="off">
+        <div class="selos" id="rev-selos"></div>
+        <ul class="avisos" id="rev-avisos"></ul>
+        <div class="grade">
+          <label>Tipo<select id="f-tipo"><option>NF-e</option><option>NFC-e</option><option>NFS-e</option><option>Boleto</option><option>Desconhecido</option></select></label>
+          <label>Categoria<select id="f-categoria"></select></label>
+          <label class="larga">Emissor<input id="f-emissor"></label>
+          <label>CNPJ do emissor<input id="f-cnpjEmissor" inputmode="numeric"></label>
+          <label>Número<input id="f-numero"></label>
+          <label>Data de emissão<input id="f-dataEmissao" placeholder="DD/MM/AAAA" inputmode="numeric"></label>
+          <label>Vencimento<input id="f-vencimento" placeholder="DD/MM/AAAA" inputmode="numeric"></label>
+          <label>Valor total (R$)<input id="f-valorTotal" inputmode="decimal"></label>
+          <label>Pagamento<input id="f-formaPagamento"></label>
+          <label class="larga">Destinatário / pagador<input id="f-destinatario"></label>
+          <label class="larga">Linha digitável<input id="f-linhaDigitavel" inputmode="numeric"></label>
+          <label class="larga">Chave de acesso<input id="f-chaveAcesso" inputmode="numeric"></label>
+        </div>
+        <div class="itens" id="rev-itens"></div>
+        <div class="acoes">
+          <button class="botao principal" type="submit">Confirmar lançamento</button>
+          <button class="botao" type="button" id="rev-excluir">Excluir</button>
+          <span class="nota" id="rev-origem"></span>
+        </div>
+        <details class="texto-lido"><summary>Texto lido do documento</summary><pre id="rev-texto"></pre></details>
+      </form>
+    </div>
+  </section>
+
+  <!-- LANÇAMENTOS -->
+  <section id="v-lancamentos" class="vista" data-vista="lancamentos" hidden>
+    <div class="cabeca">
+      <h2>Lançamentos</h2>
+      <div class="filtros">
+        <label>Período<select id="filtro-periodo"></select></label>
+        <label>Categoria<select id="filtro-categoria"></select></label>
+      </div>
+    </div>
+    <p class="vazio" id="lanc-vazio">Os documentos lidos aparecem aqui.</p>
+    <div class="scroll tabela-caixa" id="lanc-caixa" hidden>
+      <table class="tabela" id="lanc-tabela">
+        <thead><tr><th class="name">Emissor</th><th>Tipo</th><th>Emissão</th><th>Vencimento</th><th class="num">Valor</th><th>Categoria</th><th>Situação</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td class="name">Total</td><td></td><td></td><td></td><td class="num" id="lanc-total"></td><td></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <div class="acoes" id="lanc-acoes" hidden>
+      <button class="botao" type="button" id="btn-excel">Baixar Excel</button>
+      <button class="botao" type="button" id="btn-csv">Baixar CSV</button>
+      <button class="botao" type="button" id="btn-copiar">Copiar tabela</button>
+      <button class="botao" type="button" id="btn-limpar">Apagar tudo</button>
+      <span class="nota" id="lanc-msg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="v-painel" class="vista" data-vista="painel" hidden>
+    <div class="cabeca">
+      <h2 id="painel-titulo">Painel de gastos</h2>
+      <label>Período<select id="painel-periodo"></select></label>
+    </div>
+    <p class="vazio" id="painel-vazio">O painel aparece depois do primeiro documento lido.</p>
+    <div id="painel-corpo" hidden>
+      <div class="numeros" id="painel-numeros"></div>
+      <div class="painel">
+        <div class="bloco"><h3>Gastos por categoria</h3><div class="barras" id="painel-categorias"></div></div>
+        <div class="bloco"><h3>Próximos vencimentos</h3><ol class="venc" id="painel-venc"></ol></div>
+        <div class="bloco"><h3>Maiores fornecedores</h3><div class="barras" id="painel-fornecedores"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>Leitura no próprio navegador · conferência de CNPJ, linha digitável e chave de acesso pelos dígitos verificadores</span>
+  <span>Beta Tecnologia</span>
+</footer>
+
+<dialog id="dialogo"><form method="dialog"><p id="dialogo-texto"></p><div class="acoes"><button class="botao" value="nao">Cancelar</button><button class="botao principal" value="sim" id="dialogo-sim">Apagar</button></div></form></dialog>
+
+<script src="js/validadores.js"></script>
+<script src="js/categorias.js"></script>
+<script src="js/extrator.js"></script>
+<script src="js/imagem.js"></script>
+<script src="config/instrucoes.js" onerror="this.remove()"></script>
+<script src="js/ia.js"></script>
+<script src="js/leitura.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
