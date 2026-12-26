@@ -39,7 +39,7 @@
   const modo = $('modo-ia'), modoTxt = $('modo-ia-texto');
   IA.detectar().then((p) => {
     modo.classList.add(p ? 'ia' : 'regras');
-    modoTxt.textContent = p === 'claude' ? 'Leitura com IA ligada, pela sua conta Claude.' : p === 'servidor' ? 'Leitura com IA ligada pelo servidor.' : 'Modo sem IA: leitura por OCR e regras. Funciona bem em PDF e fotos nítidas.';
+    modoTxt.textContent = p === 'claude' ? 'Leitura com IA ligada, pela sua conta Claude.' : p === 'servidor' ? 'Leitura com IA ligada pelo servidor.' : 'Leitura automática no seu navegador: nenhum arquivo sai do seu computador.';
   });
 
   // ------------------------------------------------------------ envio e leitura
@@ -74,7 +74,21 @@
     lista.forEach((arq, i) => {
       ocupado = ocupado.then(() => lerUm(arq, itens[i])).catch(() => {});
     });
-    ocupado.then(() => { if (docs.length && location.hash !== '#revisao') { atual = docs.findIndex(precisaRevisar); if (atual < 0) atual = docs.length - 1; } });
+    ocupado.then(() => {
+      if (docs.length && location.hash !== '#revisao') { atual = docs.findIndex(precisaRevisar); if (atual < 0) atual = docs.length - 1; }
+      mostrarProximo();
+    });
+  }
+
+  function mostrarProximo() {
+    if (!docs.length) return;
+    const n = docs.filter(precisaRevisar).length, total = docs.length;
+    $('proximo-texto').textContent = n
+      ? `Pronto: ${total} ${total === 1 ? 'documento lido' : 'documentos lidos'}. ${n === 1 ? '1 pede' : n + ' pedem'} uma olhada antes de confirmar.`
+      : `Pronto: ${total} ${total === 1 ? 'documento lido e conferido' : 'documentos lidos e conferidos'}.`;
+    const rev = $('proximo-revisar');
+    rev.textContent = n ? (n === 1 ? 'Revisar 1 documento' : `Revisar ${n} documentos`) : 'Ver a revisão';
+    $('proximo').hidden = false;
   }
 
   async function lerUm(arq, ui) {
