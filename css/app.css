@@ -117,3 +117,11 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 
 @media(max-width:900px){.enviar,.revisao,.painel{grid-template-columns:minmax(0,1fr)}.soltar{grid-row:auto;min-height:240px}.previa{position:static}.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.numero:nth-child(3){border-left:0;padding-left:0}.abas{margin-left:0}.faixa{flex-wrap:wrap;gap:0 16px}}
 @media(max-width:600px){.grade{grid-template-columns:minmax(0,1fr)}.barra{grid-template-columns:minmax(0,1fr) auto}.barra .trilho{grid-column:1/-1;grid-row:2}.tabela{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg)}}
+
+.como-testar{border-left:4px solid var(--acento);padding:10px 14px;background:var(--fundo2);font-size:15px}
+.como-testar ol{margin:6px 0 0;padding-left:20px}.como-testar li{margin:2px 0}
+.proximo{grid-column:1/-1;border:2px solid var(--ink);padding:16px;display:grid;gap:12px}
+.proximo p{margin:0;font-weight:600}
+.botoes-proximo{display:flex;flex-wrap:wrap;gap:10px}
+a.botao{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+a.botao.principal{color:var(--bg)}
