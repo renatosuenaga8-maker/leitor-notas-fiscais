@@ -28,7 +28,15 @@
     <div class="enviar">
       <div class="intro">
         <h1>Foto ou PDF da nota.<br>Os dados prontos na tabela.</h1>
-        <p>Envie notas fiscais (NF-e, cupom NFC-e, NFS-e) e boletos. O leitor extrai emissor, CNPJ, valor e vencimento, confere os dígitos verificadores e organiza os gastos por categoria.</p>
+        <p>Envie a foto do celular ou o PDF de notas fiscais e boletos. O leitor preenche a tabela sozinho, confere os números de cada documento e mostra para onde está indo o dinheiro.</p>
+        <div class="como-testar">
+          <strong>Como testar em 3 cliques</strong>
+          <ol>
+            <li>Toque em <b>Testar com 5 documentos de exemplo</b>.</li>
+            <li>Veja cada documento conferido na <b>Revisão</b>.</li>
+            <li>Abra a <b>tabela</b> e o <b>painel de gastos</b>.</li>
+          </ol>
+        </div>
         <p class="modo" id="modo-ia"><span class="ponto"></span> <span id="modo-ia-texto">Verificando a leitura com IA…</span></p>
       </div>
       <label class="soltar" id="soltar" for="arquivos">
@@ -44,6 +52,14 @@
         <span class="nota">Os exemplos são fictícios, criados para esta demonstração.</span>
       </div>
       <ol class="fila" id="fila" aria-live="polite"></ol>
+      <div class="proximo" id="proximo" hidden>
+        <p id="proximo-texto"></p>
+        <div class="botoes-proximo">
+          <a class="botao principal" id="proximo-revisar" href="#revisao">Revisar</a>
+          <a class="botao" href="#lancamentos">Ver a tabela</a>
+          <a class="botao" href="#painel">Ver o painel de gastos</a>
+        </div>
+      </div>
     </div>
   </section>
 
